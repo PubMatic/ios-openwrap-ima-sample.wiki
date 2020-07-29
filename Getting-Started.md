@@ -81,7 +81,7 @@ The integration the ViewController looks like:
 }
 ```
 
-Please refer [Supported Parameters](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/3.-Supported-Parameters-and-Testing) to pass user-specific, application-specific parameters, CCPA, GDPR etc. to OpenWrap.
+Please refer [Supported Parameters](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) to pass user-specific, application-specific parameters, CCPA, GDPR etc. to OpenWrap.
 
 
 ### Step 2: Prepare GAM URL with OW bid targeting
