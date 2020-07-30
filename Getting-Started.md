@@ -27,7 +27,6 @@ _See the [CocoaPods Guides](https://guides.cocoapods.org/) for more information 
 3. Open the .xcworkspace file with Xcode and run the app.
 
 Note: You can reuse the [OpenWrap Module](https://github.com/PubMatic/ios-openwrap-ima-sample/tree/master/SampleApp/SampleApp/OpenWrap) in your application from this source code. This module uses the [OpenWrap Video API](https://community.pubmatic.com/display/OP/OpenWrap+for+Video) to fetch video ads from Open wrap server.
-**(TODO: Update the link with master's repo once this doc is publish in github.)**
 
 ## Integration steps
 The following steps help you to understand how the sample application has been integrated with OpenWrap Video and IMA SDK. 
