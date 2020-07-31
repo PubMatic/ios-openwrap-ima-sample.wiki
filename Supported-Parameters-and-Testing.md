@@ -139,7 +139,7 @@ To pass extra key value pairs in OpenWrap request. Please use the only keys ment
 
 | Key name | Data Type | Meaning |
 |----------|-----------|---------|
-| pwtplbk | NSString | PlaybackMethod. Expected values e.g @"1,2" a) Vpmute=1 & vpa=0, ortb playback=2,6 b) Vpmute=0 & vpa=1, ortb playback=1,2 c) Vpmute=1 & vpa=1, ortb playback=2 d) Vpmute=0 & vpa=0, ortb playback=<none selected> |
+| pwtplbk | NSString | Playback Method. Please refer [Playback Method](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#playback-method-pwtpblk) |
 | pwtdvry | NSNumber | Content delivery method i.e. 1 = Streaming, 2 = Progressive, 3 = Download |
 | pwtvpos | NSString | Ad position. Please refer [Ad position](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#ad-position-pwtvpos). |
 | pwtvapi | NSString | String with list of Integers e.g. "5,6,7". Please refer [API Framework](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#api-framework-pwtvapi)|
@@ -203,3 +203,13 @@ Below are the values are reffered from [oRTB document](https://www.iab.com/wp-co
 | 5 | MRAID-2 |
 | 6 | MRAID-3 |
 | 7 | VIEWABITY MEASUREMENT | 
+
+### Playback Method (pwtpblk)
+| Value | Description |
+|----------|---------|
+| 1 | Initiates on Page Load with Sound On |
+| 2 | Initiates on Page Load with Sound Off by Default |
+| 3 | Initiates on Click with Sound On |
+| 4 | Initiates on Mouse-Over with Sound On |
+| 5 | Initiates on Entering Viewport with Sound On |
+| 6 | Initiates on Entering Viewport with Sound Off by Default |
