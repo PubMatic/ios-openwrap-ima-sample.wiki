@@ -80,7 +80,7 @@ The integration the ViewController looks like:
 }
 ```
 
-See [Supported Parameters](../Supported-Parameters-and-Testing) for more information about passing user- and application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
+See [Supported Parameters](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) for more information about passing user- and application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
 
 
 ### Step 2: Prepare GAM URL with OW bid targeting
@@ -135,4 +135,4 @@ Once GAM AdTagURI is prepared with bid targeting from OpenWrap, continue with th
 ```
 
 ## Supported Parameters & Testing
-See [Supported Parameters and Testing](../Supported-Parameters-and-Testing) for information about passing user- and application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
+See [Supported Parameters and Testing](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) for information about passing user- and application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
