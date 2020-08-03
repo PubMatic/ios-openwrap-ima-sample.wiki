@@ -1,6 +1,6 @@
-OpenWrap module provides various fields and methods to pass information such as demographics and key-value pairs, or to configure different compliance policies for CCPA or GDPR. The following sections provide information required to pass additional parameters or configure settings.
+The OpenWrap module provides various fields and methods to pass information like demographics and key-value pairs, or to configure different compliance policies for CCPA or GDPR. The following sections provide the information required to pass additional parameters or configure settings.
 
-Please include following header file if not already.
+Include the following header file if it doesn't already exist.
 ```objc
 #import "POWConfiguration.h"
 ```
@@ -12,7 +12,7 @@ The following code samples help ensure that your ads comply with the General Dat
 [POWConfiguration sharedConfig].enableGDPR = YES;
 ```
 
-The GDPR consent string indicates whether the user has granted consent to use their data, and how their data may be used, as obtained from the CMP partner or OpenRTB. Your app should base64-encode the consent string and make it URL-safe.
+The GDPR consent string indicates whether the user has granted consent to use their data and how their data may be used once it's obtained from the CMP partner or OpenRTB. Your app should base64-encode the consent string and make it URL-safe.
 ```objc
 // A valid Base64 encoded consent string. See, https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework
 [POWConfiguration sharedConfig].GDPRConsent = @"<#Base64ConsentString#>";
@@ -25,9 +25,9 @@ The CCPA string lets publishers comply with the [California Consumer Privacy Act
 ```
 
 ### Manage Advertisement Identifier
-The Advertising Identifier (IDFA) lets your app receive targeted ads with higher relevancy for its users, and greater monetization for you. You can check [The Apple Developer Program License Agreement](https://download.developer.apple.com/Documentation/License_Agreements__Apple_Developer_Program/Apple_Developer_Program_License_Agreement_20181019.pdf)
+The Identifier for Advertisers (IDFA) lets your app receive targeted ads with higher relevancy for its users and greater monetization for you. For more information, see [The Apple Developer Program License Agreement](https://download.developer.apple.com/Documentation/License_Agreements__Apple_Developer_Program/Apple_Developer_Program_License_Agreement_20181019.pdf)
 
-The majority of the DSPs process only raw advertising IDs. As such, you'll achieve best monetization by sending raw advertising IDs. If security requirements prohibit using the advertising ID in raw format, you can apply SHA1 or MD5 hashing to the advertising ID as shown in the following example. By default, it is sent in raw format.
+Most DSPs will process only raw advertising IDs. As such, you'll achieve the best monetization by sending raw advertising IDs. If security requirements prohibit using the advertising ID in raw format, you can apply SHA1 or MD5 hashing to the advertising ID as shown in the following example. By default, it is sent in raw format.
 ```objc
 [POWConfiguration sharedConfig].hashTypeForAdvertisingId = POWHashTypeSHA1;
 ```
@@ -35,7 +35,7 @@ The majority of the DSPs process only raw advertising IDs. As such, you'll achie
 ### Pass app information
 Pass app details to OpenWrap as follows.
 ```diff
-- It is mandatory to pass a valid storeURL, containing the app id of your app. 
+- A valid storeURL, containing the app ID of your app, must be passed. 
 ```
 
 See the sample below for details.
@@ -45,17 +45,17 @@ See the sample below for details.
 // Set application info
 POWApplicationInfo *appInfo = [POWApplicationInfo new];
 
-// A valid app Store URL of an iOS app. Required.
+// A valid App Store URL of an iOS app is required.
 appInfo.storeURL = @"https://itunes.apple.com/app/id378458261";
 
-// If the site/app falls under multiple IAB categories, you can send categories separated by comma.
+// If the site/app falls under multiple IAB categories, you can send the categories separated by a comma.
 appInfo.categories = @"val1,val2";
 
 // App Domain
 appInfo.domain = @"pubmatic.sampleapp.com";
 appInfo.paid = POWBOOLNo;
 
-// Set app info to be used for ad request.
+// Set app info to be used for ad request
 [POWConfiguration sharedConfig].appInfo = appInfo;
 ```
 
@@ -71,10 +71,10 @@ POWAdRequest *adRequest = ...;
 adRequest.networkTimeout = <#Timeout_in_seconds>;
 ```
 
-### Pass bidder specific key-value pairs
-Pass the bidder specific custom parameters in the form of a dictionary. The dictionary should contain partner specific keywords in the format of { "<partner_name>": { "keywords": [ { "key" : "<key_name>", "value": <value>}, ... ] } }. 
-Only use string or array of string as values. To set multiple values against same key, use array. 
-Please check the example below:
+### Pass bidder-specific key-value pairs
+Pass the bidder-specific custom parameters in the form of a dictionary. The dictionary should contain partner specific keywords in the format of { "<partner_name>": { "keywords": [ { "key" : "<key_name>", "value": <value>}, ... ] } }. 
+Only use string or array of string as values. To set multiple values against the same key, use array. 
+See the example below:
 ```objc
 // Create ad request
 POWAdRequest *adRequest = ...;
@@ -115,7 +115,7 @@ userInfo.city = @"Rochester";
 // User Country
 userInfo.country = @"USA";
 
-// Designated market area (DMA) code of the user. This field is applicable for US users only.
+// Designated market area (DMA) code of the user. This field is applicable to US users only.
 userInfo.metro = @"734";
 
 // Home zip code for the U.S.; otherwise it indicates the postal code
@@ -135,18 +135,18 @@ userInfo.location = [[CLLocation alloc] initWithLatitude:12.384 longitude:94.3];
 ```
 
 ### Pass extra key-value pairs
-To pass extra key value pairs in OpenWrap request. Please use the only keys mentioned in the table below and pass the values you want.
+To pass extra key-value pairs in an OpenWrap request, use the keys in the following table and pass the values in string/number format.
 
 | Key name | Data Type | Meaning |
 |----------|-----------|---------|
-| pwtplbk | NSString | Playback Method. Please refer [Playback Method](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#playback-method-pwtpblk) |
+| pwtplbk | NSString | Playback Method. Please refer [Playback Method](./Supported-Parameters-and-Testing#playback-method-pwtpblk) |
 | pwtdvry | NSNumber | Content delivery method i.e. 1 = Streaming, 2 = Progressive, 3 = Download |
-| pwtvpos | NSString | Ad position. Please refer [Ad position](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#ad-position-pwtvpos). |
-| pwtvapi | NSString | String with list of Integers e.g. "5,6,7". Please refer [API Framework](https://github.com/PubMatic/ios-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#api-framework-pwtvapi)|
+| pwtvpos | NSString | Ad position. Please refer [Ad position](./Supported-Parameters-and-Testing#ad-position-pwtvpos). |
+| pwtvapi | NSString | String with list of Integers e.g. "5,6,7". Please refer [API Framework](./Supported-Parameters-and-Testing#api-framework-pwtvapi)|
 | pwtgenre | NSString | Genre that best describes the content |
 | pwttitle | NSString | Content title | 
 
-Example for passing extra key-values to OpenWrap:
+Example of passing extra key-values to OpenWrap:
 ```objc
 // The playback method is 2,3 i.e. "Initiates on Page Load with Sound Off by Default" and 
 // "Initiates on Click with Sound On", so @"pwtplbk": @"2,3"
@@ -156,10 +156,10 @@ Example for passing extra key-values to OpenWrap:
 
 ## Test and Debug
 
-Before releasing your ad-enabled app into the world, you must first test that your integration is working correctly, and debug as necessary. The following section will help you perform QA on your integration before going live.
+Before releasing your ad-enabled app into the world, you must first test that your integration is working correctly and debug as necessary. The following section will help you perform QA on your integration before going live.
 
 ### Test profile with a staging version
-Use this call to set a test profile versionId for an ad request. If you do not set a test profile versionId, then OpenWrap defaults to the live version of your profile.
+Use this call to set a test profile versionId for an ad request. If you do not set a test profile versionId, then OpenWrap will default to the live version of your profile.
 ```objc
 // Create ad request
 POWAdRequest *adRequest = ...;
@@ -179,7 +179,7 @@ adRequest.enableDebug = YES;
 ```
 
 ## Custom parameter values
-Below are the values are reffered from [oRTB document](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).
+The values below are from the [IAB OpenRTB Spec v2.5](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).
 
 ### Ad position (pwtvpos)
 | Value | Description |
@@ -202,7 +202,7 @@ Below are the values are reffered from [oRTB document](https://www.iab.com/wp-co
 | 4 | ORMMA |
 | 5 | MRAID-2 |
 | 6 | MRAID-3 |
-| 7 | VIEWABITY MEASUREMENT | 
+| 7 | VIEWABITY MEASUREMENT |
 
 ### Playback Method (pwtpblk)
 | Value | Description |
